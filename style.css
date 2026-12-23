@@ -1,0 +1,37 @@
+*{box-sizing:border-box;touch-action:manipulation;user-select:none}
+
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;background:#02121d;overflow:hidden}
+
+body:before{content:"";position:fixed;inset:-30px;background:linear-gradient(#00101dc9,#031023e6),var(--club) center/cover;filter:blur(14px);pointer-events:none}
+main{position:relative;width:min(100vw,53.98vh,660px);aspect-ratio:420/778;box-shadow:0 16px 90px #000d,0 0 38px #11eaff30;isolation:isolate}
+
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+
+button{position:absolute;opacity:0;cursor:pointer;border:none}
+button:focus-visible{color:transparent;opacity:1;background:transparent;outline:3px solid white;border-radius:30px}
+
+
+#sound{right:1%;top:1%;width:11%;height:6%}
+#help{left:1%;top:1%;width:11%;height:6%}
+
+
+#level{display:none}
+#stats{top:94%;height:6%;left:51%;width:46%}
+
+/* スマホの画面切り欠き、ホームバー、ブラウザーのツールバーを避ける */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+body{
+ --left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);
+ --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+ --screen:100vh;--w:calc(100vw - var(--left) - var(--right));--h:calc(var(--screen) - var(--top) - var(--bottom));
+ padding:var(--top) var(--right) var(--bottom) var(--left);
+ height:var(--screen);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)
+}
+@supports(height:100dvh){body{--screen:100dvh}}
+main{width:min(var(--w),calc(var(--h)*420/778),660px)}
+main,button,canvas{-webkit-tap-highlight-color:transparent;-webkit-user-select:none}
+#fire{touch-action:none;left:5%;width:90%;top:82.5%;height:11.5%}
+#help,#sound{min-width:44px;min-height:44px}
+
+#level.open{position:absolute;top:77.5%;height:5%;left:8%;width:84%;display:flex;align-items:center;gap:5%;padding:0 4%;background:#05182af7;color:#cfffff;font:600 clamp(11px,1.75vh,17px) sans-serif;border-radius:6px}
+#vol{flex:1;min-width:0;accent-color:#63faff;touch-action:none}
